@@ -18,7 +18,7 @@ export const login = async (email, password) => {
 };
 
 export const register = async ({ name, email, password }) => {
-  const response = await api.post("/auth/register", {
+  const response = await api.post("/auth/sign-up", {
     name,
     email,
     password,

@@ -33,7 +33,7 @@ const VerifyDocuments = () => {
     const response = await api.get("/documents/me");
     // setCarCategories(response.data.vehiclesCat);
     console.log(response.data)
-   
+
   };
 
   useEffect(() => {
@@ -43,12 +43,26 @@ const VerifyDocuments = () => {
 
   const onSubmitHandler = async (e) => {
     e.preventDefault();
-    const formData = new FormData();
-   
 
-    if (imageKTP && imageSIM) {
-      formData.append("ktp", imageKTP);
-      formData.append("sim", imageSIM);
+    if (!imageKTP || !imageSIM) {
+      console.log("KTP dan SIM wajib diupload");
+      return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("ktp", imageKTP);
+    formData.append("sim", imageSIM);
+
+    console.log("FormData:");
+
+    for (const [key, value] of formData.entries()) {
+      console.log({
+        key,
+        name: value.name,
+        size: value.size,
+        type: value.type,
+      });
     }
 
     try {
@@ -61,7 +75,7 @@ const VerifyDocuments = () => {
       console.log("MESSAGE:", error.response?.data?.message);
       console.log("ERROR:", error);
       // console.log("CATEGORY:", car.category);
-    //  console.log("BRAND:", car.brand);
+      //  console.log("BRAND:", car.brand);
     }
   };
 
@@ -77,47 +91,47 @@ const VerifyDocuments = () => {
       >
 
         <div className="grid grid-cols-1 sm:grid-cols-2  gap-6 w-full">
-              {/* car image */}
-        <div className="flex items-center gap-2 w-full">
-          <label htmlFor="ktp-image">
-            <img
-              src={imageKTP ? URL.createObjectURL(imageKTP) : assets.upload_icon}
-              alt=""
-              className="h-14 rounded cursor-pointer"
-            />
-            <input
-              type="file"
-              id="ktp-image"
-              accept="image/*"
-              hidden
-              onChange={(e) => setImageKTP(e.target.files[0])}
-            />
-          </label>
-          <p className="text-sm text-gray-500">Upload a picture of your KTP</p>
+          {/* car image */}
+          <div className="flex items-center gap-2 w-full">
+            <label htmlFor="ktp-image">
+              <img
+                src={imageKTP ? URL.createObjectURL(imageKTP) : assets.upload_icon}
+                alt=""
+                className="h-14 rounded cursor-pointer"
+              />
+              <input
+                type="file"
+                id="ktp-image"
+                accept="image/*"
+                hidden
+                onChange={(e) => setImageKTP(e.target.files[0])}
+              />
+            </label>
+            <p className="text-sm text-gray-500">Upload a picture of your KTP</p>
+          </div>
+
+          {/* car image */}
+          <div className="flex items-center gap-2 w-full">
+            <label htmlFor="sim-image">
+              <img
+                src={imageSIM ? URL.createObjectURL(imageSIM) : assets.upload_icon}
+                alt=""
+                className="h-14 rounded cursor-pointer"
+              />
+              <input
+                type="file"
+                id="sim-image"
+                accept="image/*"
+                hidden
+                onChange={(e) => setImageSIM(e.target.files[0])}
+              />
+            </label>
+            <p className="text-sm text-gray-500">Upload a picture of your SIM</p>
+          </div>
+
         </div>
 
-         {/* car image */}
-        <div className="flex items-center gap-2 w-full">
-          <label htmlFor="sim-image">
-            <img
-              src={imageSIM ? URL.createObjectURL(imageSIM) : assets.upload_icon}
-              alt=""
-              className="h-14 rounded cursor-pointer"
-            />
-            <input
-              type="file"
-              id="sim-image"
-              accept="image/*"
-              hidden
-              onChange={(e) => setImageSIM(e.target.files[0])}
-            />
-          </label>
-          <p className="text-sm text-gray-500">Upload a picture of your SIM</p>
-        </div>
 
-        </div>
-      
-      
 
         <button className="flex items-center gap-2 px-4 py-2.5 mt-4 bg-primary text-white rounded-md font-medium w-max cursor-pointer">
           <img src={assets.tick_icon} alt="" />

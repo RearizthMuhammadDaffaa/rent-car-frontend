@@ -26,7 +26,7 @@ const Login = ({ setShowLogin, setAlert }) => {
       setError("");
 
       if (state === "register") {
-        await register({ name, email, password });
+        await register({name, email, password });
         setAlert("Registrasi berhasil! Silakan login.");
         setState("login");
         resetForm();

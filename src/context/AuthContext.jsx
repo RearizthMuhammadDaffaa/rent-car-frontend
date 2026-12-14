@@ -1,5 +1,5 @@
 import { createContext, useCallback, useEffect, useState } from "react";
-import { login as loginApi, logout as logoutApi } from "../api/authApi";
+import { login as loginApi, logout as logoutApi,register as registerApi } from "../api/authApi";
 import api from "../api/axios.js";
 
 export const AuthContext = createContext(null);
@@ -58,6 +58,16 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const register = async ({email, password, name}) => {
+  const response = await registerApi({
+    email,
+    password,
+    name,
+  });
+
+  return response;
+};
+
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);
@@ -70,6 +80,7 @@ export const AuthProvider = ({ children }) => {
         login,
         logout,
         checkAuth,
+        register
       }}
     >
       {children}
