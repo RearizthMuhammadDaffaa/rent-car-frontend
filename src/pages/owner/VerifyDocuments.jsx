@@ -7,29 +7,12 @@ import { useNavigate } from "react-router-dom";
 const VerifyDocuments = () => {
   const [imageSIM, setImageSIM] = useState(null);
   const [imageKTP, setImageKTP] = useState(null);
-  const [brands, setBrands] = useState([]);
-  const [carCategories, setCarCategories] = useState([]);
+
   const navigate = useNavigate();
-  const [car, setCar] = useState({
-    brand: "",
-    model: "",
-    year: 0,
-    pricePerDay: 0,
-    category: "",
-    car_categories: "",
-    status: "",
-    seat: 0,
-    plate_number: "",
-    color: "",
-    description: "",
-  });
+ 
 
-  const fetchBrands = async () => {
-    const response = await api.get("/brands");
-    setBrands(response.data.brands);
-  };
 
-  const fetchCarCat = async () => {
+  const fetchDocuments = async () => {
     const response = await api.get("/documents/me");
     // setCarCategories(response.data.vehiclesCat);
     console.log(response.data)
@@ -37,8 +20,8 @@ const VerifyDocuments = () => {
   };
 
   useEffect(() => {
-    fetchBrands();
-    fetchCarCat();
+  
+    fetchDocuments();
   }, []);
 
   const onSubmitHandler = async (e) => {
@@ -82,8 +65,8 @@ const VerifyDocuments = () => {
   return (
     <div className="px-4 py-10 md:px-10 flex-1 ">
       <Title
-        title="Add New Car"
-        subTitle="fill in details to list a new car for booking,including pricing,avaibality and car spesification"
+        title="Verify Documents"
+        subTitle="Upload your KTP and SIM for verify Documents"
       />
       <form
         onSubmit={onSubmitHandler}
